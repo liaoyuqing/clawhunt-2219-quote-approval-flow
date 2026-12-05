@@ -1,4 +1,4 @@
-repo=E:\AI接单\Clawhunt\delivery\work\2219\repo
+build: model/quote_approval.yaml + docs/
 cjk_font=Microsoft YaHei
 model: lanes=6 nodes=24 edges=29 states=10 transitions=17 tiers=3
 layout: 38.45 x 16.45 单位 / 文件 2999 x 1283 px @150dpi
@@ -10,6 +10,6 @@ table: sla_table.md 1194 B
 table: state_table.md 1052 B
 table: step_table.md 7484 B
 table: transition_table.md 2900 B
-table: quote_approval_tables.xlsx 15655 B
+table: quote_approval_tables.xlsx 15656 B
 validate: 52 checks, 0 failed, all_passed=True
-elapsed: 15.1s
+elapsed: 16.6s

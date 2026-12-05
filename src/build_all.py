@@ -30,7 +30,7 @@ def main(argv: list[str]) -> int:
         log.append(msg)
 
     t0 = time.time()
-    say("repo=" + repo)
+    say("build: model/quote_approval.yaml + docs/")
     say("cjk_font=" + CJK_FONT)
 
     model = load_model(os.path.join(repo, "model", "quote_approval.yaml"))

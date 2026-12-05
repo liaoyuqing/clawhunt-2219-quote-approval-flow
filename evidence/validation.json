@@ -266,7 +266,7 @@
         {
           "check": "产物存在 quote_approval_tables.xlsx",
           "ok": true,
-          "detail": "15655 字节"
+          "detail": "15656 字节"
         },
         {
           "check": "drawio 可解析",
