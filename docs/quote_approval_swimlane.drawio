@@ -1,0 +1,363 @@
+<mxfile host="app.diagrams.net" agent="quote-approval-builder" version="24.7.17">
+  <diagram id="quote-approval-swimlane" name="报价审批流程泳道图">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2306" pageHeight="987" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lane-LK" value="潜在客户 / 会员企业" style="swimlane;horizontal=0;html=1;startSize=92;fillColor=#2F5597;fontColor=#FFFFFF;swimlaneFillColor=#F7FAFD;strokeColor=#B7C7D9;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="60.0" width="2307.0" height="132.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-ZS" value="招商" style="swimlane;horizontal=0;html=1;startSize=92;fillColor=#2F5597;fontColor=#FFFFFF;swimlaneFillColor=#F7FAFD;strokeColor=#B7C7D9;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="192.0" width="2307.0" height="138.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-ZG" value="招商主管" style="swimlane;horizontal=0;html=1;startSize=92;fillColor=#2F5597;fontColor=#FFFFFF;swimlaneFillColor=#F7FAFD;strokeColor=#B7C7D9;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="330.0" width="2307.0" height="114.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-CW" value="财务" style="swimlane;horizontal=0;html=1;startSize=92;fillColor=#2F5597;fontColor=#FFFFFF;swimlaneFillColor=#F7FAFD;strokeColor=#B7C7D9;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="444.0" width="2307.0" height="114.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-GL" value="管理层" style="swimlane;horizontal=0;html=1;startSize=92;fillColor=#2F5597;fontColor=#FFFFFF;swimlaneFillColor=#F7FAFD;strokeColor=#B7C7D9;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="558.0" width="2307.0" height="114.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-PT" value="会员空间平台" style="swimlane;horizontal=0;html=1;startSize=92;fillColor=#2F5597;fontColor=#FFFFFF;swimlaneFillColor=#F7FAFD;strokeColor=#B7C7D9;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="672.0" width="2307.0" height="240.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N01" value="发起报价需求" style="ellipse;whiteSpace=wrap;html=1;fillColor=#CDEBD3;strokeColor=#2E7D32;fontSize=11;" vertex="1" parent="lane-ZS" data-kind="start" data-seq="0">
+          <mxGeometry x="123.0" y="42.0" width="120.0" height="54.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N02" value="选择房间或工位与会员计划" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-ZS" data-kind="task" data-seq="1">
+          <mxGeometry x="303.0" y="39.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N30" value="维护并发布价目表（版本化）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-CW" data-kind="task" data-seq="2">
+          <mxGeometry x="303.0" y="27.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N31" value="读取生效价目表版本" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-PT" data-kind="task" data-seq="3">
+          <mxGeometry x="303.0" y="90.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N03" value="生成标准报价（平台规则计算）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-PT" data-kind="task" data-seq="3">
+          <mxGeometry x="483.0" y="90.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N04" value="① 是否需审批" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFEBC7;strokeColor=#C77C00;fontSize=11;" vertex="1" parent="lane-PT" data-kind="gateway" data-seq="4">
+          <mxGeometry x="654.0" y="67.5" width="138.0" height="105.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N05" value="生成报价单（草稿 v1）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-PT" data-kind="task" data-seq="5">
+          <mxGeometry x="843.0" y="90.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N06" value="提交审批申请" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-ZS" data-kind="task" data-seq="6">
+          <mxGeometry x="843.0" y="39.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N07" value="计算档位并路由" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-PT" data-kind="task" data-seq="7">
+          <mxGeometry x="1023.0" y="90.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N08" value="招商主管审批（第一级）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-ZG" data-kind="task" data-seq="8">
+          <mxGeometry x="1203.0" y="27.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N10" value="财务审批（第二级）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-CW" data-kind="task" data-seq="9">
+          <mxGeometry x="1203.0" y="27.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N11" value="管理层审批（第三级）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-GL" data-kind="task" data-seq="10">
+          <mxGeometry x="1203.0" y="27.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N23" value="审批超时监控" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#EEE3F8;strokeColor=#6C3FA0;fontSize=11;" vertex="1" parent="lane-PT" data-kind="timer" data-seq="11">
+          <mxGeometry x="1203.0" y="90.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N09" value="② 审批结果" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFEBC7;strokeColor=#C77C00;fontSize=11;" vertex="1" parent="lane-ZG" data-kind="gateway" data-seq="12">
+          <mxGeometry x="1362.0" y="0.0" width="162.0" height="342.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N12" value="生成报价单 PDF（版本号 + 有效期）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-PT" data-kind="task" data-seq="13">
+          <mxGeometry x="1563.0" y="90.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N13" value="发送客户（记录时间与到期日）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-PT" data-kind="task" data-seq="14">
+          <mxGeometry x="1743.0" y="90.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N34" value="客户签收留痕" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-LK" data-kind="task" data-seq="15">
+          <mxGeometry x="1743.0" y="36.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N16" value="按退回意见修改（状态：已退回）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-ZS" data-kind="task" data-seq="16">
+          <mxGeometry x="1743.0" y="6.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N17" value="生成新版本（旧版本→已作废保留）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F7;strokeColor=#2F5597;fontSize=11;arcSize=12;" vertex="1" parent="lane-PT" data-kind="task" data-seq="17">
+          <mxGeometry x="1923.0" y="90.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N18" value="客户响应" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#D7EEF4;strokeColor=#146C7E;fontSize=11;" vertex="1" parent="lane-LK" data-kind="event" data-seq="18">
+          <mxGeometry x="1923.0" y="36.0" width="120.0" height="60.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N19" value="已接受 → 进入签约" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E7E7E7;strokeColor=#5A5A5A;fontSize=11;strokeWidth=2;" vertex="1" parent="lane-LK" data-kind="end" data-seq="19">
+          <mxGeometry x="2103.0" y="39.0" width="120.0" height="54.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N21" value="已过期" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E7E7E7;strokeColor=#5A5A5A;fontSize=11;strokeWidth=2;" vertex="1" parent="lane-PT" data-kind="end" data-seq="20">
+          <mxGeometry x="2103.0" y="93.0" width="120.0" height="54.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N14" value="已驳回 → 回线索" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E7E7E7;strokeColor=#5A5A5A;fontSize=11;strokeWidth=2;" vertex="1" parent="lane-PT" data-kind="end" data-seq="21">
+          <mxGeometry x="2103.0" y="30.0" width="120.0" height="54.0" as="geometry" />
+        </mxCell>
+        <mxCell id="N20" value="已作废" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E7E7E7;strokeColor=#5A5A5A;fontSize=11;strokeWidth=2;" vertex="1" parent="lane-PT" data-kind="end" data-seq="22">
+          <mxGeometry x="2103.0" y="156.0" width="120.0" height="54.0" as="geometry" />
+        </mxCell>
+        <mxCell id="E01" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N01" target="N02" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="243.0" y="261.0" />
+              <mxPoint x="303.0" y="261.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E02" value="跨泳道取价" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N02" target="N03" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="342.0" y="291.0" />
+              <mxPoint x="342.0" y="774.0" />
+              <mxPoint x="483.0" y="774.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E03" value="价目表版本" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N30" target="N31" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="384.0" y="531.0" />
+              <mxPoint x="384.0" y="810.0" />
+              <mxPoint x="303.0" y="810.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E29" value="取价" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N31" target="N03" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="423.0" y="792.0" />
+              <mxPoint x="483.0" y="792.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E04" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N03" target="N04" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="603.0" y="792.0" />
+              <mxPoint x="654.0" y="792.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E05" value="否：标准报价" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N04" target="N05" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="792.0" y="792.0" />
+              <mxPoint x="843.0" y="792.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E06" value="是：涉及折扣等" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N04" target="N06" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="792.0" y="792.0" />
+              <mxPoint x="810.0" y="792.0" />
+              <mxPoint x="810.0" y="261.0" />
+              <mxPoint x="843.0" y="261.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E07" value="提交" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N06" target="N07" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="963.0" y="261.0" />
+              <mxPoint x="984.0" y="261.0" />
+              <mxPoint x="984.0" y="792.0" />
+              <mxPoint x="1023.0" y="792.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E08" value="档位→第一级" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N07" target="N08" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1143.0" y="792.0" />
+              <mxPoint x="1173.0" y="792.0" />
+              <mxPoint x="1173.0" y="387.0" />
+              <mxPoint x="1203.0" y="387.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E09" value="审批意见" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N08" target="N09" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1323.0" y="387.0" />
+              <mxPoint x="1416.0" y="387.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E10" value="审批意见" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N10" target="N09" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1323.0" y="501.0" />
+              <mxPoint x="1362.0" y="501.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E11" value="审批意见" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N11" target="N09" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1323.0" y="615.0" />
+              <mxPoint x="1416.0" y="615.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E12" value="同意·矩阵完成" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N09" target="N12" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1524.0" y="501.0" />
+              <mxPoint x="1551.0" y="501.0" />
+              <mxPoint x="1551.0" y="792.0" />
+              <mxPoint x="1563.0" y="792.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E13" value="同意·下一级=财务" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N09" target="N10" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1371.1" y="481.8" />
+              <mxPoint x="1323.0" y="481.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E14" value="同意·下一级=管理层" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N09" target="N11" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1406.9" y="595.8" />
+              <mxPoint x="1323.0" y="595.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E15" value="退回修改" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N09" target="N16" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1443.0" y="330.0" />
+              <mxPoint x="1443.0" y="228.0" />
+              <mxPoint x="1743.0" y="228.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E16" value="驳回" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N09" target="N14" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1443.0" y="672.0" />
+              <mxPoint x="1443.0" y="729.0" />
+              <mxPoint x="2103.0" y="729.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E17" value="修改后生成新版本" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N16" target="N17" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1863.0" y="228.0" />
+              <mxPoint x="1890.0" y="228.0" />
+              <mxPoint x="1890.0" y="792.0" />
+              <mxPoint x="1923.0" y="792.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E18" value="新版本重新提交" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N17" target="N06" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1983.0" y="822.0" />
+              <mxPoint x="1983.0" y="945.0" />
+              <mxPoint x="816.0" y="945.0" />
+              <mxPoint x="816.0" y="279.0" />
+              <mxPoint x="843.0" y="279.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E19" value="免审直通" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N05" target="N12" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="903.0" y="822.0" />
+              <mxPoint x="903.0" y="882.0" />
+              <mxPoint x="1644.0" y="882.0" />
+              <mxPoint x="1644.0" y="822.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E20" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N12" target="N13" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1683.0" y="792.0" />
+              <mxPoint x="1743.0" y="792.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E21" value="发送" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N13" target="N34" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1803.0" y="762.0" />
+              <mxPoint x="1803.0" y="126.0" />
+              <mxPoint x="1803.0" y="156.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E22" value="进入响应期" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N34" target="N18" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1863.0" y="126.0" />
+              <mxPoint x="1923.0" y="126.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E23" value="接受" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N18" target="N19" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2043.0" y="126.0" />
+              <mxPoint x="2103.0" y="126.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E24" value="拒绝" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N18" target="N20" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2043.0" y="126.0" />
+              <mxPoint x="2073.0" y="126.0" />
+              <mxPoint x="2073.0" y="837.0" />
+              <mxPoint x="2103.0" y="837.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E25" value="逾期" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N18" target="N21" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2043.0" y="126.0" />
+              <mxPoint x="2056.2" y="126.0" />
+              <mxPoint x="2056.2" y="775.2" />
+              <mxPoint x="2103.0" y="775.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E26" value="还价→新版本" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N18" target="N16" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1923.0" y="126.0" />
+              <mxPoint x="1896.0" y="126.0" />
+              <mxPoint x="1896.0" y="244.8" />
+              <mxPoint x="1863.0" y="244.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E27" value="24h 提醒 / 48h 抄送上级" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N23" target="N08" data-style="monitor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1203.0" y="792.0" />
+              <mxPoint x="1194.0" y="792.0" />
+              <mxPoint x="1194.0" y="433.8" />
+              <mxPoint x="1221.0" y="433.8" />
+              <mxPoint x="1221.0" y="417.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E28" value="启动超时计时" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N07" target="N23" data-style="flow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1059.0" y="822.0" />
+              <mxPoint x="1059.0" y="855.0" />
+              <mxPoint x="1263.0" y="855.0" />
+              <mxPoint x="1263.0" y="822.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,9 @@
+# 合成测试配置：仅供自动化测试注入档位阈值与时限使用。
+# 这些数值是测试随机选取的合成值，与任何客户真实阈值、真实价格无关。
+thresholds:
+  tier_a_max: "0.05"
+  tier_b_max: "0.12"
+sla:
+  reminder_hours: 24
+  escalate_hours: 48
+validity_days: 7

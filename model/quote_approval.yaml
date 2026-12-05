@@ -1,0 +1,456 @@
+# 报价审批流程泳道图 · 结构化模型（唯一事实源）
+# 规则：本文件与由它生成的全部交付材料（drawio/png/pdf/mmd/xlsx/md）中不得出现任何具体价格或折扣数值。
+# 档位阈值一律使用符号标记 {{TH-A}} / {{TH-B}}，数值在部署时由客户配置注入。
+meta:
+  doc_id: S1-BP-009
+  title: 会员空间平台 · 报价审批流程泳道图
+  subtitle: 标准报价 / 折扣申请 / 多级审批（新签与续约变更通用）
+  version: v1.0.0
+  revision_source: 需求原文（S1-BP-009）；后续以核心团队访谈纪要与 SOP 卡片为准修订，修订处在此登记
+  amount_storage: 金额一律以「分」为整数存储，图中不出现任何具体价格
+symbols:
+  threshold_tier_a: "{{TH-A}}"
+  threshold_tier_b: "{{TH-B}}"
+  validity_days: "{{QUOTE_VALIDITY_DAYS}}"
+  reminder_hours: 24
+  escalate_hours: 48
+lanes:
+  - {id: LK, name: 潜在客户 / 会员企业, actor: 客户联系人（企业经办人）}
+  - {id: ZS, name: 招商, actor: 招商业务员}
+  - {id: ZG, name: 招商主管, actor: 招商主管}
+  - {id: CW, name: 财务, actor: 财务专员（价目表维护人）}
+  - {id: GL, name: 管理层, actor: 管理层授权代表}
+  - {id: PT, name: 会员空间平台, actor: 平台服务（规则引擎 / 定时任务）}
+nodes:
+  - id: N01
+    kind: start
+    lane: ZS
+    col: 0
+    dy: 0
+    seq: 0
+    title: 发起报价需求
+    input: 新签线索或续约变更意向
+    action: 招商确认需要向客户出具报价，选择新签或续约变更场景
+    output: 报价需求记录（场景、客户、房间或工位候选）
+    state_in: 一
+    state_out: 一
+    rules: [R-SCOPE]
+  - id: N02
+    kind: task
+    lane: ZS
+    col: 1
+    dy: 0
+    seq: 1
+    title: 选择房间或工位与会员计划
+    input: 房间或工位库存、会员计划目录
+    action: 招商按客户诉求选定房间或工位与会员计划，登记使用期限
+    output: 报价请求（房间或工位标识、会员计划、起止日期）
+    state_in: 一
+    state_out: 一
+    rules: [R-SCOPE]
+  - id: N30
+    kind: task
+    lane: CW
+    col: 1
+    dy: 0
+    seq: 2
+    external: true
+    title: 维护并发布价目表（版本化）
+    input: 房型、会员计划、计费口径
+    action: 财务维护价目表并发布版本；平台只读该版本取价，招商不得手改金额
+    output: 生效价目表版本号
+    state_in: 一
+    state_out: 一
+    rules: [R-PRICEBOOK]
+    note: 上游输入（主数据），非本流程线性步骤
+  - id: N31
+    kind: task
+    lane: PT
+    col: 1
+    dy: 0
+    seq: 3
+    title: 读取生效价目表版本
+    input: 财务已发布的价目表版本号
+    action: 平台只读地取当前生效版本，锁定本次报价所用的价目表版本，招商不得改写金额
+    output: 带版本号的标准单价明细
+    state_in: 草稿
+    state_out: 草稿
+    rules: [R-PRICEBOOK, R-CENTS]
+    note: 取价与计算分离：先锁定价目表版本，再按该版本计算，保证同版本可复算
+  - id: N03
+    kind: task
+    lane: PT
+    col: 2
+    dy: 0
+    seq: 3
+    title: 生成标准报价（平台规则计算）
+    input: 报价请求 + 生效价目表版本
+    action: 平台按价目表规则计算标准报价，金额以分为整数存储
+    output: 标准报价（标价金额、计费明细）
+    state_in: 一
+    state_out: 一
+    rules: [R-NOMANUAL, R-CENTS]
+  - id: N04
+    kind: gateway
+    lane: PT
+    col: 3
+    dy: 0
+    seq: 4
+    title: ① 是否需审批
+    gateway_type: exclusive
+    note: 折扣 / 免租期 / 付款方式变更 / 合同条款修改
+    input: 标准报价 + 特殊条件标记
+    action: 排他网关：是否涉及折扣、免租期、付款方式变更、合同条款修改
+    output: 否 → 直接出单；是 → 进入审批申请
+    state_in: 一
+    state_out: 一
+    rules: [R-EXCLUSIVE]
+  - id: N05
+    kind: task
+    lane: PT
+    col: 4
+    dy: 0
+    seq: 5
+    title: 生成报价单（草稿 v1）
+    input: 标准报价
+    action: 平台生成报价单主记录与版本 v1，状态置草稿
+    output: 报价单（草稿，v1）
+    state_in: 一
+    state_out: 草稿
+    rules: [R-VERSION]
+  - id: N06
+    kind: task
+    lane: ZS
+    col: 4
+    dy: 0
+    seq: 6
+    title: 提交审批申请
+    input: 报价单、折扣或特殊条件诉求
+    action: 招商填写申请理由、客户背景、竞争情况，提交审批申请
+    output: 审批申请（必填项齐全）
+    state_in: 草稿
+    state_out: 待审批
+    rules: [R-APPLICATION]
+  - id: N07
+    kind: task
+    lane: PT
+    col: 5
+    dy: 0
+    seq: 7
+    title: 计算档位并路由
+    input: 审批申请 + 权限矩阵
+    action: 平台按 {{TH-A}} / {{TH-B}} 阈值计算档位 A/B/C，按矩阵路由到第一级审批人
+    output: 档位与审批链
+    state_in: 待审批
+    state_out: 审批中
+    rules: [R-TIER, R-MATRIX]
+  - id: N08
+    kind: task
+    lane: ZG
+    col: 6
+    dy: 0
+    seq: 8
+    title: 招商主管审批（第一级）
+    input: 审批申请、档位、报价明细
+    action: 招商主管审阅折扣合理性与竞争情况，给出同意 / 驳回 / 退回修改
+    output: 审批意见
+    state_in: 审批中
+    state_out: 审批中
+    rules: [R-LEVEL1]
+    timeout: reminder_24 / escalate_48
+  - id: N10
+    kind: task
+    lane: CW
+    col: 6
+    dy: 0
+    seq: 9
+    title: 财务审批（第二级）
+    input: 主管同意记录、毛利与收款条件
+    action: 财务核对价目表口径、付款方式与收款风险，给出审批意见
+    output: 财务审批意见
+    state_in: 审批中
+    state_out: 审批中
+    rules: [R-LEVEL2]
+    timeout: reminder_24 / escalate_48
+  - id: N11
+    kind: task
+    lane: GL
+    col: 6
+    dy: 0
+    seq: 10
+    title: 管理层审批（第三级）
+    input: 主管与财务意见、档位 C 依据
+    action: 管理层对档位 C 事项终审，给出同意 / 驳回 / 退回修改
+    output: 终审意见
+    state_in: 审批中
+    state_out: 审批中
+    rules: [R-LEVEL3]
+    timeout: reminder_24 / escalate_48
+  - id: N23
+    kind: timer
+    lane: PT
+    col: 6
+    dy: 0
+    seq: 11
+    title: 审批超时监控
+    input: 各级审批的开始时间
+    action: 24 小时未处理提醒当前审批人；48 小时未处理抄送其上级
+    output: 提醒与抄送记录（幂等，不重复升级）
+    state_in: 审批中
+    state_out: 审批中
+    rules: [R-SLA]
+  - id: N09
+    kind: gateway
+    lane: ZG
+    col: 7
+    dy: 0
+    span_lanes: 3
+    seq: 12
+    title: ② 审批结果
+    gateway_type: exclusive
+    note: 同意 / 驳回 / 退回修改
+    input: 当前审批级的审批意见
+    action: 排他网关：同意（矩阵已完成）/ 同意（仍有下一级）/ 驳回 / 退回修改
+    output: 通过、转下一级、驳回或退回
+    state_in: 审批中
+    state_out: 审批中
+    rules: [R-EXCLUSIVE, R-MATRIX]
+  - id: N12
+    kind: task
+    lane: PT
+    col: 8
+    dy: 0
+    seq: 13
+    title: 生成报价单 PDF（版本号 + 有效期）
+    input: 审批结论、报价单版本
+    action: 平台生成带版本号与有效期的报价单 PDF，状态置已通过
+    output: 报价单 PDF（版本号、有效期）
+    state_in: 审批中
+    state_out: 已通过
+    rules: [R-VERSION, R-VALIDITY]
+  - id: N13
+    kind: task
+    lane: PT
+    col: 9
+    dy: 0
+    seq: 14
+    title: 发送客户（记录时间与到期日）
+    input: 报价单 PDF、客户联系人
+    action: 平台按客户渠道发送报价单，记录发送时间与到期日，状态置已发送
+    output: 发送记录（渠道、时间戳、到期日）
+    state_in: 已通过
+    state_out: 已发送
+    rules: [R-SEND]
+  - id: N34
+    kind: task
+    lane: LK
+    col: 9
+    dy: 0
+    seq: 15
+    title: 客户签收留痕
+    input: 已发送的报价单
+    action: 客户在渠道内确认已接收，平台留存签收时间与渠道
+    output: 签收记录
+    state_in: 已发送
+    state_out: 已发送
+    rules: [R-SEND]
+  - id: N16
+    kind: task
+    lane: ZS
+    col: 9
+    dy: -0.55   # 上移，给「发送客户 → 客户签收」的跨泳道连线让出通道
+    seq: 16
+    title: 按退回意见修改（状态：已退回）
+    input: 退回意见、退回的报价单
+    action: 招商按意见调整折扣、免租期、付款方式或条款，保存修改
+    output: 修改后的报价请求
+    state_in: 已退回
+    state_out: 已退回
+    rules: [R-REWORK]
+  - id: N17
+    kind: task
+    lane: PT
+    col: 10
+    dy: 0
+    seq: 17
+    title: 生成新版本（旧版本→已作废保留）
+    input: 修改后的报价请求
+    action: 平台生成版本 v(n+1)，旧版本置为已作废但保留可查，新版本回到草稿待提交
+    output: 新版本 v(n+1) 与版本链
+    state_in: 已退回
+    state_out: 草稿
+    rules: [R-VERSION]
+  - id: N18
+    kind: event
+    lane: LK
+    col: 10
+    dy: 0
+    seq: 18
+    title: 客户响应
+    note: 接受 / 还价 / 拒绝 / 逾期未响应
+    input: 报价单
+    action: 客户在有效期内反馈：接受、还价、拒绝，或到期无响应
+    output: 客户响应结果
+    state_in: 已发送
+    state_out: 已发送
+    rules: [R-CUSTOMER]
+  - id: N19
+    kind: end
+    lane: LK
+    col: 11
+    dy: 0
+    seq: 19
+    title: 已接受 → 进入签约
+    input: 客户接受
+    action: 平台置已接受，生成签约任务交后续工单
+    output: 签约入口
+    state_in: 已发送
+    state_out: 已接受
+    rules: [R-CUSTOMER]
+  - id: N21
+    kind: end
+    lane: PT
+    col: 11
+    dy: 0
+    seq: 20
+    title: 已过期
+    input: 有效期届满且无响应
+    action: 平台置已过期，需重新发起报价
+    output: 失效报价单（保留可查）
+    state_in: 已发送
+    state_out: 已过期
+    rules: [R-VALIDITY]
+  - id: N14
+    kind: end
+    lane: PT
+    col: 11
+    dy: -1.05
+    seq: 21
+    title: 已驳回 → 回线索
+    input: 任一审批级驳回
+    action: 平台置已驳回并回退线索流程，报价单保留可查
+    output: 驳回记录
+    state_in: 审批中
+    state_out: 已驳回
+    rules: [R-REJECT]
+  - id: N20
+    kind: end
+    lane: PT
+    col: 11
+    dy: 1.05
+    seq: 22
+    title: 已作废
+    input: 客户拒绝、还价、招商放弃或发送前发现错误
+    action: 平台置已作废，保留可查，不物理删除
+    output: 作废记录
+    state_in: 已发送
+    state_out: 已作废
+    rules: [R-VOID]
+edges:
+  - {id: E01, src: N01, dst: N02, label: ''}
+  - {id: E02, src: N02, dst: N03, label: 跨泳道取价}
+  - {id: E03, src: N30, dst: N31, label: 价目表版本}
+  - {id: E29, src: N31, dst: N03, label: 取价}
+  - {id: E04, src: N03, dst: N04, label: ''}
+  - {id: E05, src: N04, dst: N05, label: 否：标准报价}
+  - {id: E06, src: N04, dst: N06, label: 是：涉及折扣等}
+  - {id: E07, src: N06, dst: N07, label: 提交}
+  - {id: E08, src: N07, dst: N08, label: 档位→第一级}
+  - {id: E09, src: N08, dst: N09, label: 审批意见}
+  - {id: E10, src: N10, dst: N09, label: 审批意见}
+  - {id: E11, src: N11, dst: N09, label: 审批意见}
+  - {id: E12, src: N09, dst: N12, label: 同意·矩阵完成}
+  - {id: E13, src: N09, dst: N10, label: 同意·下一级=财务}
+  - {id: E14, src: N09, dst: N11, label: 同意·下一级=管理层}
+  - {id: E15, src: N09, dst: N16, label: 退回修改}
+  - {id: E16, src: N09, dst: N14, label: 驳回}
+  - {id: E17, src: N16, dst: N17, label: 修改后生成新版本}
+  - {id: E18, src: N17, dst: N06, label: 新版本重新提交}
+  - {id: E19, src: N05, dst: N12, label: 免审直通}
+  - {id: E20, src: N12, dst: N13, label: ''}
+  - {id: E21, src: N13, dst: N34, label: 发送}
+  - {id: E22, src: N34, dst: N18, label: 进入响应期}
+  - {id: E23, src: N18, dst: N19, label: 接受}
+  - {id: E24, src: N18, dst: N20, label: 拒绝}
+  - {id: E25, src: N18, dst: N21, label: 逾期}
+  - {id: E26, src: N18, dst: N16, label: 还价→新版本}
+  - {id: E27, src: N23, dst: N08, label: 24h 提醒 / 48h 抄送上级, style: monitor}
+  - {id: E28, src: N07, dst: N23, label: 启动超时计时}
+states:
+  - {code: draft, name: 草稿, desc: 报价单已生成或新版本已派生，尚未提交审批, terminal: false}
+  - {code: pending_approval, name: 待审批, desc: 审批申请已提交，平台尚未完成档位路由, terminal: false}
+  - {code: in_approval, name: 审批中, desc: 已路由到某级审批人，等待其给出意见, terminal: false}
+  - {code: returned, name: 已退回, desc: 审批人退回修改，等待招商调整后重新提交, terminal: false}
+  - {code: rejected, name: 已驳回, desc: 审批人驳回，报价终止并回线索流程, terminal: true}
+  - {code: approved, name: 已通过, desc: 审批链全部同意，等待生成 PDF 并发送, terminal: false}
+  - {code: sent, name: 已发送, desc: 报价单已发送客户，处于有效期等待响应, terminal: false}
+  - {code: accepted, name: 已接受, desc: 客户接受报价，进入签约, terminal: true}
+  - {code: expired, name: 已过期, desc: 有效期届满未响应，需重新报价, terminal: true}
+  - {code: voided, name: 已作废, desc: 主动作废、客户拒绝或还价导致旧版本失效，保留可查, terminal: true}
+transitions:
+  - {id: T01, from: draft, to: pending_approval, trigger: 招商提交审批申请且必填项齐全（理由/客户背景/竞争情况）, role: 招商, diag: N06, guard: application_complete}
+  - {id: T02, from: draft, to: approved, trigger: 平台判定无需审批（无折扣、无免租期、无付款方式变更、无条款修改）, role: 会员空间平台, diag: N05, guard: no_approval_required}
+  - {id: T03, from: draft, to: voided, trigger: 招商主动作废（客户取消、信息错误）, role: 招商, diag: N05, guard: no_inflight_approval}
+  - {id: T04, from: pending_approval, to: in_approval, trigger: 平台完成档位计算并按权限矩阵路由到第一级审批人, role: 会员空间平台, diag: N07, guard: tier_routed}
+  - {id: T05, from: in_approval, to: in_approval, trigger: 当前审批人同意且矩阵中仍有下一级, role: 审批人（按档位）, diag: N09, guard: agree_and_more_levels}
+  - {id: T06, from: in_approval, to: approved, trigger: 末级审批人同意, role: 审批人（按档位）, diag: N09, guard: agree_and_chain_done}
+  - {id: T07, from: in_approval, to: returned, trigger: 任一审批人退回修改并附修改要求, role: 审批人（按档位）, diag: N09, guard: return_with_reason}
+  - {id: T08, from: in_approval, to: rejected, trigger: 任一审批人驳回并附驳回原因, role: 审批人（按档位）, diag: N09, guard: reject_with_reason}
+  - {id: T09, from: returned, to: pending_approval, trigger: 招商修改后重新提交（同时生成新版本，旧版本置已作废保留）, role: 招商, diag: N16, guard: revision_saved}
+  - {id: T10, from: returned, to: voided, trigger: 招商放弃修改并作废, role: 招商, diag: N16, guard: abandoned_by_sales}
+  - {id: T11, from: pending_approval, to: voided, trigger: 审批受理前招商撤回, role: 招商, diag: N07, guard: withdrawn_before_route}
+  - {id: T12, from: approved, to: sent, trigger: 平台生成带版本号与有效期的 PDF 并发送客户, role: 会员空间平台, diag: N12, guard: pdf_generated}
+  - {id: T13, from: approved, to: voided, trigger: 发送前发现报价错误，招商主管作废, role: 招商主管, diag: N12, guard: void_before_send}
+  - {id: T14, from: sent, to: accepted, trigger: 客户在有效期内接受报价, role: 客户, diag: N19, guard: within_validity}
+  - {id: T15, from: sent, to: expired, trigger: 有效期届满且客户未响应, role: 会员空间平台, diag: N21, guard: validity_elapsed}
+  - {id: T16, from: sent, to: voided, trigger: 客户明确拒绝报价, role: 客户, diag: N20, guard: customer_refused}
+  - {id: T17, from: sent, to: voided, trigger: 客户还价：当前版本作废并派生新版本重新审批, role: 客户, diag: N18, guard: customer_counters}
+routing:
+  tiers:
+    - id: A
+      name: 档位 A
+      threshold_expr: 折扣幅度 ≤ {{TH-A}} 且不涉及免租期、付款方式变更、合同条款修改
+      chain: [ZG]
+      timeout_reminder_hours: 24
+      timeout_escalate_hours: 48
+    - id: B
+      name: 档位 B
+      threshold_expr: "{{TH-A}} < 折扣幅度 ≤ {{TH-B}} 且不涉及免租期、付款方式变更、合同条款修改"
+      chain: [ZG, CW]
+      timeout_reminder_hours: 24
+      timeout_escalate_hours: 48
+    - id: C
+      name: 档位 C
+      threshold_expr: 折扣幅度 > {{TH-B}}，或涉及免租期、付款方式变更、合同条款修改（任一命中即 C）
+      chain: [ZG, CW, GL]
+      timeout_reminder_hours: 24
+      timeout_escalate_hours: 48
+  escalate_flags: [rent_free, payment_term_change, clause_change]
+  sla:
+    - {id: S1, hours: 24, action: 提醒当前审批人, target: 当前审批人, evidence: 提醒记录}
+    - {id: S2, hours: 48, action: 抄送当前审批人的上级, target: 当前审批人的上级, evidence: 抄送记录}
+version_rules:
+  - {id: VR1, rule: 每次修改都生成新版本 v(n+1)，版本号单调递增不复用, diag: N17}
+  - {id: VR2, rule: 旧版本置为已作废（保留可查），不得物理删除, diag: N17}
+  - {id: VR3, rule: 还价或退回修改均走新版本，重新审批从待审批开始, diag: N18, diag2: N16}
+  - {id: VR4, rule: 报价单编号 + 版本号唯一，PDF 文件名携带版本号, diag: N12}
+rules:
+  R-SCOPE: 适用于新签与续约变更两种场景
+  R-PRICEBOOK: 取价只来自财务发布的价目表版本，招商不得手填金额
+  R-NOMANUAL: 标准报价由平台规则计算，不由人工手算，也不由 AI 计算
+  R-CENTS: 金额一律以分为单位的整数存储
+  R-EXCLUSIVE: 排他网关，同一时刻只有一条分支成立
+  R-TIER: 档位阈值只以 {{TH-A}} / {{TH-B}} 符号标记，数值由客户配置注入
+  R-MATRIX: 档位 A 由招商主管审批；档位 B 增加财务；档位 C 再增加管理层；不得跳级
+  R-LEVEL1: 第一级审批人恒为招商主管
+  R-LEVEL2: 第二级审批人恒为财务，仅档位 B / C 触发
+  R-LEVEL3: 第三级审批人恒为管理层，仅档位 C 触发
+  R-SLA: 24 小时未处理提醒审批人，48 小时未处理抄送其上级；同一级只升级一次
+  R-VERSION: 每次修改生成新版本，旧版本作废但保留可查
+  R-VALIDITY: 报价单必须带有效期，到期未响应置已过期
+  R-APPLICATION: 审批申请必须包含申请理由、客户背景、竞争情况
+  R-REWORK: 退回修改保留审批意见与历史意见链
+  R-SEND: 发送必须记录渠道、发送时间与到期日
+  R-CUSTOMER: 客户响应只有接受、还价、拒绝、逾期四种
+  R-REJECT: 驳回即终止本报价，回线索流程
+  R-VOID: 作废为软状态，保留可查，不物理删除
