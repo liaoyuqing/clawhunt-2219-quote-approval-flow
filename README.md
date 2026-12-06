@@ -55,7 +55,7 @@ python -m src.build_all
 cjk_font=Microsoft YaHei
 model: lanes=6 nodes=24 edges=29 states=10 transitions=17 tiers=3
 layout: 38.45 x 16.45 单位 / 2999 x 1283 px @150dpi
-drawio: quote_approval_swimlane.drawio 24919 B
+drawio: quote_approval_swimlane.drawio 25741 B
 validate: 55 checks, 0 failed, all_passed=True
 ```
 

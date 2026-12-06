@@ -10,6 +10,6 @@ table: sla_table.md 1194 B
 table: state_table.md 1106 B
 table: step_table.md 7689 B
 table: transition_table.md 2966 B
-table: quote_approval_tables.xlsx 15835 B
+table: quote_approval_tables.xlsx 15836 B
 validate: 55 checks, 0 failed, all_passed=True
-elapsed: 14.1s
+elapsed: 20.5s

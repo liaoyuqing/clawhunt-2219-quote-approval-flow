@@ -51,7 +51,7 @@
     ok   产物存在 quote_approval_swimlane.png :: 288068 字节
     ok   产物存在 quote_approval_swimlane.pdf :: 120166 字节
     ok   产物存在 quote_approval_swimlane.drawio :: 25741 字节
-    ok   产物存在 quote_approval_tables.xlsx :: 15835 字节
+    ok   产物存在 quote_approval_tables.xlsx :: 15836 字节
     ok   drawio 可解析 :: 解析成功，单元格 61 个
     ok   drawio 泳道数≥6 :: swimlane 单元格 6 个
     ok   drawio 菱形网关=2 :: rhombus 单元格 2 个
