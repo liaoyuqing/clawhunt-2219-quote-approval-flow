@@ -12,5 +12,5 @@ step_table.md  7689
 transition_table.md  2966
 
 # 模型规模：lanes=6 nodes=24 edges=29 states=10 transitions=17 tiers=3
-# pytest：144 passed (见 evidence/pytest.log)
 # 校验：55 checks, 0 failed, all_passed=True (见 evidence/validation.txt)
+# 注：PDF 内嵌生成时间、xlsx 内嵌 docProps 时间戳，重建后字节数可能相差 1 字节，内容一致
