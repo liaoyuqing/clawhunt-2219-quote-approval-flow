@@ -91,7 +91,7 @@
         <mxCell id="N14" value="已驳回 → 回线索" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E7E7E7;strokeColor=#5A5A5A;fontSize=11;strokeWidth=2;" vertex="1" parent="lane-PT" data-kind="end" data-seq="21">
           <mxGeometry x="2103.0" y="30.0" width="120.0" height="54.0" as="geometry" />
         </mxCell>
-        <mxCell id="N20" value="已作废" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E7E7E7;strokeColor=#5A5A5A;fontSize=11;strokeWidth=2;" vertex="1" parent="lane-PT" data-kind="end" data-seq="22">
+        <mxCell id="N20" value="已作废 → 回线索" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E7E7E7;strokeColor=#5A5A5A;fontSize=11;strokeWidth=2;" vertex="1" parent="lane-PT" data-kind="end" data-seq="22">
           <mxGeometry x="2103.0" y="156.0" width="120.0" height="54.0" as="geometry" />
         </mxCell>
         <mxCell id="E01" value="" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N01" target="N02" data-style="flow">
@@ -306,7 +306,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="E24" value="拒绝" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N18" target="N20" data-style="flow">
+        <mxCell id="E24" value="拒绝 → 回线索" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N18" target="N20" data-style="flow">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="2043.0" y="126.0" />

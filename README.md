@@ -14,7 +14,7 @@
 | 表格（Excel） | `docs/quote_approval_tables.xlsx` | 五张表：步骤说明 / 状态枚举 / 状态流转 / 审批路由 / 超时与版本规则 |
 | 表格（Markdown） | `docs/*_table.md` | 与 Excel 同源的文本版，便于在仓库内检索 |
 | 结构化模型 | `model/quote_approval.yaml` | 角色-节点-条件-时限的唯一事实源 |
-| 校验报告 | `evidence/validation.txt`、`evidence/validation.json` | 52 项结构与合规检查的逐项结果 |
+| 校验报告 | `evidence/validation.txt`、`evidence/validation.json` | 55 项结构与合规检查的逐项结果 |
 
 ## 目录结构
 
@@ -53,10 +53,10 @@ python -m src.build_all
 
 ```
 cjk_font=Microsoft YaHei
-model: lanes=6 nodes=23 edges=28 states=10 transitions=17 tiers=3
+model: lanes=6 nodes=24 edges=29 states=10 transitions=17 tiers=3
 layout: 38.45 x 16.45 单位 / 2999 x 1283 px @150dpi
 drawio: quote_approval_swimlane.drawio 24919 B
-validate: 52 checks, 0 failed, all_passed=True
+validate: 55 checks, 0 failed, all_passed=True
 ```
 
 ## 测试
@@ -128,6 +128,16 @@ python -m pytest tests -q
 草稿 → 待审批 → 审批中 →（已通过 / 已退回 / 已驳回）→ 已发送 →（已接受 / 已过期），
 另有任意可作废阶段落到已作废。终态：已驳回、已接受、已过期、已作废，终态不再接受任何事件。
 
+客户响应的三种去向（图上出自 N18「客户响应」）：
+
+| 客户响应 | 图上去向 | 结果 |
+| --- | --- | --- |
+| 接受 | E23 → N19「已接受 → 进入签约」 | 生成签约任务，报价单归档 |
+| 还价 | E26 → N16 改稿 → N17「新版本 v(n+1)」→ N06 重新提交审批 | 旧版本作废保留，新版本重走档位路由 |
+| 拒绝 | E24 → N20「已作废 → 回线索」 | 本报价终止，线索回退线索流程并可再跟进（拒绝原因与时间留痕） |
+
+拒绝与审批驳回（E16 → N14「已驳回 → 回线索」）是同一口径：都终止本报价并回到线索流程，只是触发角色不同。
+
 逐条触发条件与操作岗位见 `docs/state_table.md`、`docs/transition_table.md`。
 
 ## 版本规则
@@ -140,5 +150,5 @@ python -m pytest tests -q
 
 ## 复现证据
 
-`evidence/` 下留档：`build_all.log`（构建输出）、`validation.txt` / `validation.json`（52 项检查）、
+`evidence/` 下留档：`build_all.log`（构建输出）、`validation.txt` / `validation.json`（55 项检查）、
 `pytest.log`（测试全量输出）、`render_smoke.log`（产物清单与字节数）。

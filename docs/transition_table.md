@@ -19,5 +19,5 @@
 | T13 | 已通过（approved） | 发送前发现报价错误，招商主管作废 | 已作废（voided） | 招商主管 | N12 | void_before_send |
 | T14 | 已发送（sent） | 客户在有效期内接受报价 | 已接受（accepted） | 客户 | N19 | within_validity |
 | T15 | 已发送（sent） | 有效期届满且客户未响应 | 已过期（expired） | 会员空间平台 | N21 | validity_elapsed |
-| T16 | 已发送（sent） | 客户明确拒绝报价 | 已作废（voided） | 客户 | N20 | customer_refused |
+| T16 | 已发送（sent） | 客户明确拒绝报价：终止本报价并回退线索流程，线索置为可再跟进 | 已作废（voided） | 客户 | N20 | customer_refused |
 | T17 | 已发送（sent） | 客户还价：当前版本作废并派生新版本重新审批 | 已作废（voided） | 客户 | N18 | customer_counters |

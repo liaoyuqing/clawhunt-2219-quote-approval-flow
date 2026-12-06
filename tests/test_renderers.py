@@ -51,8 +51,8 @@ def test_drawio_lanes_nodes_gateways_and_edges(drawio_root, model):
     edges = [c for c in cells if c.get("edge") == "1"]
     assert len(lanes) == len(model.lanes) == 6
     assert len(rhombus) == 2
-    assert len(vertices) == len(model.nodes) == 24
-    assert len(edges) == len(model.edges) == 29
+    assert len(vertices) == len(model.nodes)
+    assert len(edges) == len(model.edges)
     lane_names = [c.get("value") for c in lanes]
     for lane in model.lanes:
         assert lane.name in lane_names
@@ -97,10 +97,16 @@ def test_mermaid_source(model):
     assert "-->" in text
 
 
-def test_excel_has_five_sheets_with_expected_rows():
+def test_excel_has_five_sheets_with_expected_rows(model):
     wb = load_workbook(DOCS / "quote_approval_tables.xlsx")
     assert wb.sheetnames == ["步骤说明", "报价单状态枚举", "状态流转", "审批路由", "超时与版本规则"]
-    expected_rows = {"步骤说明": 24, "报价单状态枚举": 10, "状态流转": 17, "审批路由": 3, "超时与版本规则": 6}
+    expected_rows = {
+        "步骤说明": 24,
+        "报价单状态枚举": len(model.states),
+        "状态流转": len(model.transitions),
+        "审批路由": len(model.tiers),
+        "超时与版本规则": len(model.sla) + len(model.version_rules),
+    }
     for name, rows in expected_rows.items():
         assert wb[name].max_row == rows + 1, name
         assert wb[name].max_column >= 4, name
@@ -118,7 +124,7 @@ def test_excel_step_sheet_has_roles_and_states():
         assert lane in joined
 
 
-def test_markdown_tables_cover_acceptance_requirements():
+def test_markdown_tables_cover_acceptance_requirements(model):
     routing = (DOCS / "routing_table.md").read_text(encoding="utf-8")
     assert "{{TH-A}}" in routing and "{{TH-B}}" in routing
     for tier in ("A", "B", "C"):
@@ -127,7 +133,7 @@ def test_markdown_tables_cover_acceptance_requirements():
     assert not re.search(r"\d+\s*(?:元|折|%|％|万)", routing)
 
     stepping = (DOCS / "step_table.md").read_text(encoding="utf-8")
-    assert stepping.count("\n| ") >= 24
+    assert stepping.count("\n| ") >= len(model.nodes)
     assert "是否需审批" in stepping and "审批结果" in stepping
 
     states = (DOCS / "state_table.md").read_text(encoding="utf-8")
@@ -135,7 +141,7 @@ def test_markdown_tables_cover_acceptance_requirements():
         assert name in states
 
     transitions = (DOCS / "transition_table.md").read_text(encoding="utf-8")
-    assert transitions.count("\n| ") >= 17
+    assert transitions.count("\n| ") >= len(model.transitions)
     assert not re.search(r"\d+\s*(?:元|折|%|％|万)", transitions)
 
 

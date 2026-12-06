@@ -92,6 +92,18 @@ def check_ac1(model: Model, layout: Layout) -> Result:
 
     empty = [lane for lane in lanes if not any(n.lane == lane for n in model.nodes)]
     r.add("无空泳道", not empty, "空泳道：" + ("、".join(empty) if empty else "无"))
+
+    # 客户三种响应必须都有去向：接受→签约、还价→新版本重审、拒绝→回线索流程
+    resp = {e.label.split(" ")[0]: e for e in model.out_edges("N18")}
+    resp_ok = {"接受", "还价→新版本", "拒绝"} <= set(resp)
+    r.add("客户响应三分支齐全", resp_ok, "N18 出口：" + "、".join(e.label + "→" + e.dst for e in model.out_edges("N18")))
+    reject_edge = next((e for e in model.out_edges("N18") if e.label.startswith("拒绝")), None)
+    reject_node = model.node(reject_edge.dst) if reject_edge else None
+    r.add(
+        "客户拒绝支回到线索流程",
+        bool(reject_edge) and "线索" in (reject_node.title + reject_node.action) and "线索" in reject_edge.label,
+        ("E24 → " + reject_node.id + "「" + reject_node.title + "」动作：" + reject_node.action) if reject_node else "缺少拒绝支",
+    )
     return r
 
 
@@ -189,6 +201,17 @@ def check_ac3(model: Model) -> Result:
                 back.add(t.src)
                 changed = True
     r.add("所有状态可到达终态", back == set(states), "不能终止：" + "、".join(sorted(set(states) - back)))
+
+    # 驳回与客户拒绝必须同口径「回线索流程」：各自落到一个终态，且两条回线索规则都写明
+    pair = {t.id: t for t in model.transitions if t.id in ("T08", "T16")}
+    rule_hit = "线索" in model.rules.get("R-REJECT", "") and "线索" in model.rules.get("R-VOID-LEAD", "")
+    both_terminal = all(states[t.dst].terminal for t in pair.values()) and pair["T08"].dst != pair["T16"].dst
+    r.add(
+        "驳回与客户拒绝同口径回线索",
+        len(pair) == 2 and rule_hit and both_terminal and "线索" in pair["T16"].trigger,
+        "；".join(t.id + "(" + states[t.dst].name + ")：" + t.trigger for t in sorted(pair.values(), key=lambda x: x.id))
+        + "；规则 R-REJECT/R-VOID-LEAD 均写明回线索=" + str(rule_hit),
+    )
     return r
 
 

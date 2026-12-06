@@ -1,15 +1,15 @@
-﻿# 产物清单（构建后实测，单位：字节）
+# 产物清单（构建后实测，单位：字节）
 
-quote_approval_swimlane.drawio  25713
-quote_approval_swimlane.mmd  2635
-quote_approval_swimlane.pdf  120072
-quote_approval_swimlane.png  284656
-quote_approval_tables.xlsx  15655
+quote_approval_swimlane.drawio  25741
+quote_approval_swimlane.mmd  2663
+quote_approval_swimlane.pdf  120166
+quote_approval_swimlane.png  288068
+quote_approval_tables.xlsx  15835
 routing_table.md  827
 sla_table.md  1194
-state_table.md  1052
-step_table.md  7484
-transition_table.md  2900
+state_table.md  1106
+step_table.md  7689
+transition_table.md  2966
 
 # 模型规模：lanes=6 nodes=24 edges=29 states=10 transitions=17 tiers=3
-# pytest：144 passed in 3.14s
+# pytest：144 passed in 5.27s

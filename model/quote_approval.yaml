@@ -339,13 +339,13 @@ nodes:
     col: 11
     dy: 1.05
     seq: 22
-    title: 已作废
-    input: 客户拒绝、还价、招商放弃或发送前发现错误
-    action: 平台置已作废，保留可查，不物理删除
-    output: 作废记录
+    title: 已作废 → 回线索
+    input: 客户拒绝、还价（旧版本作废）、招商放弃或发送前发现错误
+    action: 平台置已作废并回退线索流程：原线索置为可再跟进的商机（记录拒绝原因与时间），报价单保留可查，不物理删除
+    output: 作废记录 + 线索回退记录（线索状态：可再跟进）
     state_in: 已发送
     state_out: 已作废
-    rules: [R-VOID]
+    rules: [R-VOID, R-VOID-LEAD]
 edges:
   - {id: E01, src: N01, dst: N02, label: ''}
   - {id: E02, src: N02, dst: N03, label: 跨泳道取价}
@@ -371,7 +371,7 @@ edges:
   - {id: E21, src: N13, dst: N34, label: 发送}
   - {id: E22, src: N34, dst: N18, label: 进入响应期}
   - {id: E23, src: N18, dst: N19, label: 接受}
-  - {id: E24, src: N18, dst: N20, label: 拒绝}
+  - {id: E24, src: N18, dst: N20, label: 拒绝 → 回线索}
   - {id: E25, src: N18, dst: N21, label: 逾期}
   - {id: E26, src: N18, dst: N16, label: 还价→新版本}
   - {id: E27, src: N23, dst: N08, label: 24h 提醒 / 48h 抄送上级, style: monitor}
@@ -386,7 +386,7 @@ states:
   - {code: sent, name: 已发送, desc: 报价单已发送客户，处于有效期等待响应, terminal: false}
   - {code: accepted, name: 已接受, desc: 客户接受报价，进入签约, terminal: true}
   - {code: expired, name: 已过期, desc: 有效期届满未响应，需重新报价, terminal: true}
-  - {code: voided, name: 已作废, desc: 主动作废、客户拒绝或还价导致旧版本失效，保留可查, terminal: true}
+  - {code: voided, name: 已作废, desc: 主动作废、客户拒绝或还价导致旧版本失效，保留可查；客户拒绝与招商放弃一并回退线索流程, terminal: true}
 transitions:
   - {id: T01, from: draft, to: pending_approval, trigger: 招商提交审批申请且必填项齐全（理由/客户背景/竞争情况）, role: 招商, diag: N06, guard: application_complete}
   - {id: T02, from: draft, to: approved, trigger: 平台判定无需审批（无折扣、无免租期、无付款方式变更、无条款修改）, role: 会员空间平台, diag: N05, guard: no_approval_required}
@@ -403,7 +403,7 @@ transitions:
   - {id: T13, from: approved, to: voided, trigger: 发送前发现报价错误，招商主管作废, role: 招商主管, diag: N12, guard: void_before_send}
   - {id: T14, from: sent, to: accepted, trigger: 客户在有效期内接受报价, role: 客户, diag: N19, guard: within_validity}
   - {id: T15, from: sent, to: expired, trigger: 有效期届满且客户未响应, role: 会员空间平台, diag: N21, guard: validity_elapsed}
-  - {id: T16, from: sent, to: voided, trigger: 客户明确拒绝报价, role: 客户, diag: N20, guard: customer_refused}
+  - {id: T16, from: sent, to: voided, trigger: 客户明确拒绝报价：终止本报价并回退线索流程，线索置为可再跟进, role: 客户, diag: N20, guard: customer_refused}
   - {id: T17, from: sent, to: voided, trigger: 客户还价：当前版本作废并派生新版本重新审批, role: 客户, diag: N18, guard: customer_counters}
 routing:
   tiers:
@@ -454,3 +454,4 @@ rules:
   R-CUSTOMER: 客户响应只有接受、还价、拒绝、逾期四种
   R-REJECT: 驳回即终止本报价，回线索流程
   R-VOID: 作废为软状态，保留可查，不物理删除
+  R-VOID-LEAD: 客户拒绝、招商放弃或发送前作废一并回退线索流程：线索置为可再跟进并记录原因与时间，报价单作废留档；与 R-REJECT 驳回回线索同口径

@@ -4,7 +4,7 @@
   "ac3_passed": true,
   "ac4_passed": true,
   "all_passed": true,
-  "checks_total": 52,
+  "checks_total": 55,
   "checks_failed": 0,
   "results": [
     {
@@ -76,6 +76,16 @@
           "check": "无空泳道",
           "ok": true,
           "detail": "空泳道：无"
+        },
+        {
+          "check": "客户响应三分支齐全",
+          "ok": true,
+          "detail": "N18 出口：接受→N19、拒绝 → 回线索→N20、逾期→N21、还价→新版本→N16"
+        },
+        {
+          "check": "客户拒绝支回到线索流程",
+          "ok": true,
+          "detail": "E24 → N20「已作废 → 回线索」动作：平台置已作废并回退线索流程：原线索置为可再跟进的商机（记录拒绝原因与时间），报价单保留可查，不物理删除"
         }
       ]
     },
@@ -205,6 +215,11 @@
           "check": "所有状态可到达终态",
           "ok": true,
           "detail": "不能终止："
+        },
+        {
+          "check": "驳回与客户拒绝同口径回线索",
+          "ok": true,
+          "detail": "T08(已驳回)：任一审批人驳回并附驳回原因；T16(已作废)：客户明确拒绝报价：终止本报价并回退线索流程，线索置为可再跟进；规则 R-REJECT/R-VOID-LEAD 均写明回线索=True"
         }
       ]
     },
@@ -216,7 +231,7 @@
         {
           "check": "图中存在版本步骤",
           "ok": true,
-          "detail": "版本相关节点：N30 维护并发布价目表（版本化）、N31 读取生效价目表版本、N12 生成报价单 PDF（版本号 + 有效期）、N17 生成新版本（旧版本→已作废保留）、N20 已作废"
+          "detail": "版本相关节点：N30 维护并发布价目表（版本化）、N31 读取生效价目表版本、N12 生成报价单 PDF（版本号 + 有效期）、N17 生成新版本（旧版本→已作废保留）、N20 已作废 → 回线索"
         },
         {
           "check": "版本规则条数≥4",
@@ -251,22 +266,22 @@
         {
           "check": "产物存在 quote_approval_swimlane.png",
           "ok": true,
-          "detail": "284656 字节"
+          "detail": "288068 字节"
         },
         {
           "check": "产物存在 quote_approval_swimlane.pdf",
           "ok": true,
-          "detail": "120072 字节"
+          "detail": "120166 字节"
         },
         {
           "check": "产物存在 quote_approval_swimlane.drawio",
           "ok": true,
-          "detail": "25713 字节"
+          "detail": "25741 字节"
         },
         {
           "check": "产物存在 quote_approval_tables.xlsx",
           "ok": true,
-          "detail": "15656 字节"
+          "detail": "15835 字节"
         },
         {
           "check": "drawio 可解析",
