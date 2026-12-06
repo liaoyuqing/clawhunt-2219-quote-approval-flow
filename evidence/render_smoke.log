@@ -1,10 +1,10 @@
-# 产物清单（构建后实测，单位：字节）
-
+# 产物清单（python -m src.build_all 之后实测，单位：字节）
+# 复跑：Get-ChildItem docs -File | Select-Object Name,Length
 quote_approval_swimlane.drawio  25741
 quote_approval_swimlane.mmd  2663
 quote_approval_swimlane.pdf  120166
 quote_approval_swimlane.png  288068
-quote_approval_tables.xlsx  15835
+quote_approval_tables.xlsx  15836
 routing_table.md  827
 sla_table.md  1194
 state_table.md  1106
@@ -12,4 +12,5 @@ step_table.md  7689
 transition_table.md  2966
 
 # 模型规模：lanes=6 nodes=24 edges=29 states=10 transitions=17 tiers=3
-# pytest：144 passed in 5.27s
+# pytest：144 passed (见 evidence/pytest.log)
+# 校验：55 checks, 0 failed, all_passed=True (见 evidence/validation.txt)
