@@ -1,0 +1,66 @@
+# 返修 2 证据：客户拒绝 -> N20 -> E30 -> N35 回线索流程
+# 复跑：python tools/collect_rework2.py（本文件由其重新生成）
+
+## 改动前的形状（退返意见）
+- E24: N18(客户响应) -> N20(已作废)，label=拒绝；N20 kind=end，edges 中没有任何以 N20 为 src 的边。
+- T16: 已发送 -> 已作废，trigger 只写「客户明确拒绝报价」，没有去向。
+
+## 改动后的形状
+- N20: kind=end -> task，title「已作废（保留可查）」，action 写明随后由 E30 转入 N35。
+- N35: 新增，kind=end，lane=ZS(招商)，col=12，title「回线索流程（线索置为可再跟进）」。
+- E30: 新增，src=N20 dst=N35 label=回线索流程。
+- E24 label：「拒绝 -> 回线索」改为「拒绝」，去向语义由 E30 承接。
+
+## 1. YAML 对应位置（model/quote_approval.yaml）
+ 336: - id: N20
+ 344: action: 平台把报价单置为已作废并留档，旧版本与审批记录一并可查，不物理删除；随后由 E30 转入回线索流程节点 N35
+ 349: - id: N35
+ 387: - {id: E24, src: N18, dst: N20, label: 拒绝}
+ 392: - {id: E30, src: N20, dst: N35, label: 回线索流程}
+ 403: - {code: voided, name: 已作废, desc: 主动作废、客户拒绝或还价导致旧版本失效，保留可查；客户拒绝与招商放弃经 N20 → N35 回退线索流程, terminal: true}
+ 407: - {id: T03, from: draft, to: voided, trigger: 招商主动作废（客户取消、信息错误）, role: 招商, diag: N05, guard: no_inflight_approval}
+ 414: - {id: T10, from: returned, to: voided, trigger: 招商放弃修改并作废, role: 招商, diag: N16, guard: abandoned_by_sales}
+ 415: - {id: T11, from: pending_approval, to: voided, trigger: 审批受理前招商撤回, role: 招商, diag: N07, guard: withdrawn_before_route}
+ 417: - {id: T13, from: approved, to: voided, trigger: 发送前发现报价错误，招商主管作废, role: 招商主管, diag: N12, guard: void_before_send}
+ 420: - {id: T16, from: sent, to: voided, trigger: 客户明确拒绝报价：报价单置已作废（N20），随即经 E30 转入回线索流程节点 N35，线索置为可再跟进, role: 客户, diag: N20, guard: customer_refused}
+ 421: - {id: T17, from: sent, to: voided, trigger: 客户还价：当前版本作废并派生新版本重新审批, role: 客户, diag: N18, guard: customer_counters}
+ 471: R-VOID-LEAD: 客户拒绝、招商放弃或发送前作废一律经 N20 → N35（E30）回退线索流程：线索置为可再跟进并记录原因与时间，报价单作废留档；与 R-REJECT 驳回回线索同口径
+
+## 2. drawio 的 E30 单元格及其折点（docs/quote_approval_swimlane.drawio）
+<mxCell id="E30" value="回线索流程" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#3C5068;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="N20" target="N35" data-style="flow">
+<mxGeometry relative="1" as="geometry">
+<Array as="points">
+<mxPoint x="2223.0" y="855.0" />
+<mxPoint x="2256.0" y="855.0" />
+<mxPoint x="2256.0" y="261.0" />
+<mxPoint x="2283.0" y="261.0" />
+</Array>
+</mxGeometry>
+</mxCell>
+
+## 3. 表格里的对应行
+步骤说明表 | 序号 22 | N20 | 处理步骤 | 会员空间平台（平台服务（规则引擎 / 定时任务）） | 已作废（保留可查）
+步骤说明表 | 序号 23 | N35 | 终止状态 | 招商（招商业务员） | 回线索流程（线索置为可再跟进）
+
+transition_table.md: | T16 | 已发送（sent） | 客户明确拒绝报价：报价单置已作废（N20），随即经 E30 转入回线索流程节点 N35，线索置为可再跟进 | 已作废（voided） | 客户 | N20 | customer_refused |
+transition_table.md: > 注：客户拒绝（T16）终止的是报价单本身；随后由图中的 N20 → N35（E30「回线索流程」）把线索交回招商线索池，属于单据状态之外的线索流转，因此不单列状态迁移，只在步骤说明表与流程图中体现。
+
+## 4. 四个产物重渲染证据
+同一份模型经 python -m src.build_all 重新渲染，产物字节数如下：
+quote_approval_swimlane.drawio            26652 B  mtime=2026-12-07 12:50:55
+quote_approval_swimlane.png              319073 B  mtime=2026-12-07 12:50:55
+quote_approval_swimlane.pdf              124543 B  mtime=2026-12-07 12:50:55
+quote_approval_tables.xlsx                16050 B  mtime=2026-12-07 12:50:55
+
+drawio: edge 单元格 30 条 = 模型边 30 条；顶点 25 个 = 模型节点 25 个（逐项见 evidence/validation.txt）
+png   : 3233 x 1283 px @150dpi，N35 位于招商泳道右端，E30 自 N20 右缘上行接入
+pdf   : 与 png 同源矢量输出，页宽随布局变化
+xlsx  : 步骤说明表新增 N35 一行，N20 的输出列改为「作废记录（可查）」
+
+## 5. 自动校验与测试
+validation.txt   ok   drawio 连线覆盖全部边 :: edge 单元格 30 条，模型边 30 条
+validation.txt   ok   drawio 顶点覆盖全部节点 :: 节点顶点 25 个，模型节点 25 个
+validation.txt   汇总: 55 项检查，0 项失败，全部通过
+pytest.log       ........................................................................ [ 50%]
+pytest.log       ........................................................................ [100%]
+pytest.log       144 passed in 5.51s

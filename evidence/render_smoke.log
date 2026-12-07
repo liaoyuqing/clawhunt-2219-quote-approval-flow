@@ -1,16 +1,17 @@
-# 产物清单（python -m src.build_all 之后实测，单位：字节）
-# 复跑：Get-ChildItem docs -File | Select-Object Name,Length
-quote_approval_swimlane.drawio  25741
-quote_approval_swimlane.mmd  2663
-quote_approval_swimlane.pdf  120166
-quote_approval_swimlane.png  288068
-quote_approval_tables.xlsx  15835
+# 产物清单（python tools/run_evidence.py 之后实测，单位：字节）
+# 复跑：python tools/run_evidence.py
+quote_approval_swimlane.drawio  26652
+quote_approval_swimlane.mmd  2749
+quote_approval_swimlane.pdf  124543
+quote_approval_swimlane.png  319073
+quote_approval_tables.xlsx  16050
 routing_table.md  827
 sla_table.md  1194
-state_table.md  1106
-step_table.md  7689
-transition_table.md  2966
+state_table.md  1116
+step_table.md  8043
+transition_table.md  3281
 
-# 模型规模：lanes=6 nodes=24 edges=29 states=10 transitions=17 tiers=3
+# 模型规模：lanes=6 nodes=25 edges=30 states=10 transitions=17 tiers=3
 # 校验：55 checks, 0 failed, all_passed=True（见 evidence/validation.txt）
+# 测试：见 evidence/pytest.log
 # 说明：PDF 内嵌生成时间、xlsx 内嵌 docProps 时间戳，重建后这两个文件的字节数会变（内容不变）

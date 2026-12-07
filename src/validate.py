@@ -97,12 +97,20 @@ def check_ac1(model: Model, layout: Layout) -> Result:
     resp = {e.label.split(" ")[0]: e for e in model.out_edges("N18")}
     resp_ok = {"接受", "还价→新版本", "拒绝"} <= set(resp)
     r.add("客户响应三分支齐全", resp_ok, "N18 出口：" + "、".join(e.label + "→" + e.dst for e in model.out_edges("N18")))
+    # 客户拒绝必须「结构上」回到线索流程：N18 --拒绝--> 作废节点 --回线索--> 线索池终止节点
     reject_edge = next((e for e in model.out_edges("N18") if e.label.startswith("拒绝")), None)
     reject_node = model.node(reject_edge.dst) if reject_edge else None
+    lead_edge = next((e for e in model.out_edges(reject_node.id)), None) if reject_node else None
+    lead_node = model.node(lead_edge.dst) if lead_edge else None
+    chain_ok = bool(lead_edge) and lead_node.kind == "end" and "线索" in lead_node.title and "线索" in lead_edge.label
     r.add(
-        "客户拒绝支回到线索流程",
-        bool(reject_edge) and "线索" in (reject_node.title + reject_node.action) and "线索" in reject_edge.label,
-        ("E24 → " + reject_node.id + "「" + reject_node.title + "」动作：" + reject_node.action) if reject_node else "缺少拒绝支",
+        "客户拒绝支回到线索流程（有实际出边）",
+        chain_ok,
+        (reject_edge.id + " 拒绝 → " + reject_node.id + "「" + reject_node.title + "」 → "
+         + lead_edge.id + "「" + lead_edge.label + "」 → " + lead_node.id + "「" + lead_node.title + "」"
+         + "（kind=" + lead_node.kind + "）") if chain_ok else (
+            ("拒绝支 " + (reject_edge.id if reject_edge else "缺失") + "；作废节点 " + (reject_node.id if reject_node else "缺失")
+             + " 无回线索出边")),
     )
     return r
 

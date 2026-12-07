@@ -101,7 +101,7 @@ def test_excel_has_five_sheets_with_expected_rows(model):
     wb = load_workbook(DOCS / "quote_approval_tables.xlsx")
     assert wb.sheetnames == ["步骤说明", "报价单状态枚举", "状态流转", "审批路由", "超时与版本规则"]
     expected_rows = {
-        "步骤说明": 24,
+        "步骤说明": len(model.nodes),
         "报价单状态枚举": len(model.states),
         "状态流转": len(model.transitions),
         "审批路由": len(model.tiers),
@@ -163,7 +163,7 @@ def test_png_and_pdf_are_real_drawings(model):
 def test_model_geometry_matches_layout_scale():
     raw = yaml.safe_load((Path(__file__).resolve().parents[1] / "model" / "quote_approval.yaml").read_text(encoding="utf-8"))
     cols = max(float(n["col"]) for n in raw["nodes"])
-    assert cols == 11
+    assert cols >= 11  # 列数随模型增长，只校验几何常量未被改动
     assert COL_W == 3.0
     assert UNIT_IN == 0.52
 

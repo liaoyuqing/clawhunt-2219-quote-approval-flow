@@ -238,6 +238,8 @@ def route_edge(layout: Layout, edge_id: str, src: str, dst: str) -> list[tuple[f
         (d.cx - 0.7, d.y0 - 0.28),
         (d.cx - 0.7, d.y0),
     ]
+    # 客户拒绝 → 已作废 → 回线索流程：作废节点右缘出线，沿第 12 列左侧上行接到线索池节点
+    paths["E30"] = [s.right(), (s.x1 + 0.55, cy_s), (s.x1 + 0.55, cy_d), d.left()]
     # 路由完成即启动超时计时：平台泳道内下行绕行接入监控节点下沿
     paths["E28"] = [
         s.bottom(-0.4),

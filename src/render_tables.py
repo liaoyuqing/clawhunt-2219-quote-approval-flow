@@ -159,12 +159,19 @@ def build_tables(model: Model, docs_dir: str) -> dict[str, str]:
         ("routing_table.md", "审批路由与超时规则表", *routing_rows(model)),
         ("sla_table.md", "超时与版本规则表", *sla_rows(model)),
     ]
+    # 表尾说明：解释图上有边、但状态机里不构成迁移的那类流转（例如客户拒绝后的线索交回）。
+    notes = {
+        "transition_table.md": "客户拒绝（T16）终止的是报价单本身；随后由图中的 N20 → N35（E30「回线索流程」）把线索交回招商线索池，"
+        "属于单据状态之外的线索流转，因此不单列状态迁移，只在步骤说明表与流程图中体现。",
+    }
     for fname, title, head, rows in specs:
         path = os.path.join(docs_dir, fname)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("# " + title + "\n\n")
             fh.write("> 由 model/quote_approval.yaml 自动生成，请勿手工编辑。\n\n")
             fh.write(_md(head, rows) + "\n")
+            if fname in notes:
+                fh.write("\n> 注：" + notes[fname] + "\n")
         md_paths[fname] = path
     md_paths["xlsx"] = xlsx_path
     return md_paths

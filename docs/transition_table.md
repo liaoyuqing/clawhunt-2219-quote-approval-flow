@@ -19,5 +19,7 @@
 | T13 | 已通过（approved） | 发送前发现报价错误，招商主管作废 | 已作废（voided） | 招商主管 | N12 | void_before_send |
 | T14 | 已发送（sent） | 客户在有效期内接受报价 | 已接受（accepted） | 客户 | N19 | within_validity |
 | T15 | 已发送（sent） | 有效期届满且客户未响应 | 已过期（expired） | 会员空间平台 | N21 | validity_elapsed |
-| T16 | 已发送（sent） | 客户明确拒绝报价：终止本报价并回退线索流程，线索置为可再跟进 | 已作废（voided） | 客户 | N20 | customer_refused |
+| T16 | 已发送（sent） | 客户明确拒绝报价：报价单置已作废（N20），随即经 E30 转入回线索流程节点 N35，线索置为可再跟进 | 已作废（voided） | 客户 | N20 | customer_refused |
 | T17 | 已发送（sent） | 客户还价：当前版本作废并派生新版本重新审批 | 已作废（voided） | 客户 | N18 | customer_counters |
+
+> 注：客户拒绝（T16）终止的是报价单本身；随后由图中的 N20 → N35（E30「回线索流程」）把线索交回招商线索池，属于单据状态之外的线索流转，因此不单列状态迁移，只在步骤说明表与流程图中体现。

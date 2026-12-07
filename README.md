@@ -30,6 +30,7 @@ src/render_tables.py        生成 Excel 与 Markdown 表
 src/validate.py             AC1–AC4 结构校验 + 数值扫描，输出 evidence/validation.*
 src/build_all.py            一键构建全部产物
 tests/                      pytest：状态机、渲染产物、验收标准、材料合规
+tools/run_evidence.py       一键重跑全部证据（构建 + 测试 + 产物清单，写 evidence/*.log）
 docs/                       交付产物（渲染生成，勿手工改）
 evidence/                   构建与校验证据（命令输出留档）
 ```
@@ -53,9 +54,9 @@ python -m src.build_all
 
 ```
 cjk_font=Microsoft YaHei
-model: lanes=6 nodes=24 edges=29 states=10 transitions=17 tiers=3
-layout: 38.45 x 16.45 单位 / 2999 x 1283 px @150dpi
-drawio: quote_approval_swimlane.drawio 25741 B
+model: lanes=6 nodes=25 edges=30 states=10 transitions=17 tiers=3
+layout: 41.45 x 16.45 单位 / 3233 x 1283 px @150dpi
+drawio: quote_approval_swimlane.drawio 26652 B
 validate: 55 checks, 0 failed, all_passed=True
 ```
 
@@ -98,7 +99,7 @@ python -m pytest tests -q
 | 泳道 | 岗位 | 职责 |
 | --- | --- | --- |
 | 潜在客户 / 会员企业 | 客户 | 签收报价、响应（接受 / 还价 / 拒绝） |
-| 招商 | 招商 | 发起报价、选房与会员计划、提交审批申请、按退回意见修改 |
+| 招商 | 招商 | 发起报价、选房与会员计划、提交审批申请、按退回意见修改、接收退回线索池的线索并再跟进 |
 | 招商主管 | 招商主管 | 第一级审批（档位 A 的唯一审批人） |
 | 财务 | 财务 | 维护价目表、第二级审批（档位 B/C） |
 | 管理层 | 管理层 | 第三级审批（档位 C） |
@@ -134,9 +135,11 @@ python -m pytest tests -q
 | --- | --- | --- |
 | 接受 | E23 → N19「已接受 → 进入签约」 | 生成签约任务，报价单归档 |
 | 还价 | E26 → N16 改稿 → N17「新版本 v(n+1)」→ N06 重新提交审批 | 旧版本作废保留，新版本重走档位路由 |
-| 拒绝 | E24 → N20「已作废 → 回线索」 | 本报价终止，线索回退线索流程并可再跟进（拒绝原因与时间留痕） |
+| 拒绝 | E24 → N20「已作废（保留可查）」→ E30「回线索流程」→ N35「回线索流程（线索置为可再跟进）」 | 报价单作废留档，线索回到招商线索池置为可再跟进（拒绝原因与时间留痕） |
 
 拒绝与审批驳回（E16 → N14「已驳回 → 回线索」）是同一口径：都终止本报价并回到线索流程，只是触发角色不同。
+客户拒绝这一支在图上是一条**真实出边**而不是只写在文字里：N20 由终止节点改为「已作废（保留可查）」中间节点，
+经 E30 指向招商泳道的终止节点 N35，画面上能一路跟到线索池。
 
 逐条触发条件与操作岗位见 `docs/state_table.md`、`docs/transition_table.md`。
 
@@ -150,5 +153,15 @@ python -m pytest tests -q
 
 ## 复现证据
 
-`evidence/` 下留档：`build_all.log`（构建输出）、`validation.txt` / `validation.json`（55 项检查）、
-`pytest.log`（测试全量输出）、`render_smoke.log`（产物清单与字节数）。
+```bash
+python tools/run_evidence.py
+```
+
+一条命令依次跑构建、全部测试、产物清单，把日志写回 `evidence/`：
+`build_all.log`（构建输出）、`validation.txt` / `validation.json`（55 项检查）、
+`pytest.log`（测试全量输出）、`render_smoke.log`（产物清单、字节数与模型规模）。
+退出码为 0 表示构建校验与测试全部通过。
+
+`docs/transition_table.md` 表尾另有一条注：客户拒绝终止的是报价单状态，
+随后 N20 → N35 的线索交回属于单据状态之外的流转，因此状态表只到「已作废」，
+而流程图与步骤说明表里能看到这条真实出边。
